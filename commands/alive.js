@@ -1,16 +1,16 @@
 const settings = require("../settings");
 async function aliveCommand(sock, chatId, message) {
     try {
-        const message1 = `*🤖 Knight Bot is Active!*\n\n` +
-                       `*Version:* ${settings.version}\n` +
-                       `*Status:* Online\n` +
-                       `*Mode:* Public\n\n` +
-                       `*🌟 Features:*\n` +
-                       `• Group Management\n` +
-                       `• Antilink Protection\n` +
-                       `• Fun Commands\n` +
-                       `• And more!\n\n` +
-                       `Type *.menu* for full command list`;
+        const message1 = `*🤖 البوت العربي نشط!*\n\n` +
+                       `*الإصدار:* ${settings.version}\n` +
+                       `*الحالة:* متصل\n` +
+                       `*الوضع:* عام\n\n` +
+                       `*🌟 الميزات:*\n` +
+                       `• إدارة المجموعات\n` +
+                       `• الحماية من الروابط\n` +
+                       `• الأوامر الترفيهية\n` +
+                       `• والمزيد!\n\n` +
+                       `أرسل *.مساعدة* لعرض الأوامر`;
 
         await sock.sendMessage(chatId, {
             text: message1,
@@ -19,14 +19,14 @@ async function aliveCommand(sock, chatId, message) {
                 isForwarded: true,
                 forwardedNewsletterMessageInfo: {
                     newsletterJid: '120363161513685998@newsletter',
-                    newsletterName: 'KnightBot MD',
+                    newsletterName: 'البوت العربي',
                     serverMessageId: -1
                 }
             }
         }, { quoted: message });
     } catch (error) {
-        console.error('Error in alive command:', error);
-        await sock.sendMessage(chatId, { text: 'Bot is alive and running!' }, { quoted: message });
+        console.error('خطأ في أمر النشاط:', error);
+        await sock.sendMessage(chatId, { text: 'البوت نشط ويعمل!' }, { quoted: message });
     }
 }
 

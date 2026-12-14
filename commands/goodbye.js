@@ -103,7 +103,7 @@ async function handleLeaveEvent(sock, id, participants) {
                     .replace(/{user}/g, `@${displayName}`)
                     .replace(/{group}/g, groupName);
             } else {
-                fallbackMessage = `Goodbye @${displayName}! 👋`;
+                fallbackMessage = `وداعًا @${displayName}! 👋`;
             }
 
             await sock.sendMessage(id, {

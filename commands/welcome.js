@@ -75,7 +75,7 @@ async function handleJoinEvent(sock, id, participants) {
                     .replace(/{description}/g, groupDesc);
             } else {
                 const now = new Date();
-                const timeString = now.toLocaleString('en-US', {
+                const timeString = now.toLocaleString('ar-SA', {
                     month: '2-digit',
                     day: '2-digit',
                     year: 'numeric',
@@ -85,7 +85,7 @@ async function handleJoinEvent(sock, id, participants) {
                     hour12: true
                 });
 
-                finalMessage = `╭╼━≪•𝙽𝙴𝚆 𝙼𝙴𝙼𝙱𝙴𝚁•≫━╾╮\n┃𝚆𝙴𝙻𝙲𝙾𝙼𝙴: ${mentionTag} 👋\n┃Member count: #${groupMetadata.participants.length}\n┃𝚃𝙸𝙼𝙴: ${timeString}⏰\n╰━━━━━━━━━━━━━━━╯\n\n*${mentionTag}* Welcome to *${groupName}*! 🎉\n*Group 𝙳𝙴𝚂𝙲𝚁𝙸𝙿𝚃𝙸𝙾𝙽*\n${groupDesc}\n\n> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ Knight Bot*`;
+                finalMessage = `╭━≪•عضو جديد•≫━╮\n┃ مرحبًا: ${mentionTag} 👋\n┃ عدد الأعضاء: #${groupMetadata.participants.length}\n┃ الوقت: ${timeString}⏰\n╰━━━━━━━━━━━━╯\n\n*${mentionTag}* أهلاً بك في *${groupName}*! 🎉\n*وصف المجموعة*\n${groupDesc}\n\n> *بواسطة البوت العربي*`;
             }
 
             try {

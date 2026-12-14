@@ -150,6 +150,59 @@ const { pmblockerCommand, readState: readPmBlockerState } = require('./commands/
 const settingsCommand = require('./commands/settings');
 const soraCommand = require('./commands/sora');
 
+const arabicCommandMap = {
+    '.مساعدة': '.help', '.قائمة': '.menu', '.البوت': '.bot',
+    '.سرعة': '.ping', '.حي': '.alive', '.نطق': '.tts',
+    '.مالك': '.owner', '.نكتة': '.joke', '.حكمة': '.quote',
+    '.معلومة': '.fact', '.طقس': '.weather', '.اخبار': '.news',
+    '.نص_صورة': '.attp', '.كلمات': '.lyrics', '.كرة8': '.8ball',
+    '.معلومات': '.groupinfo', '.الادارة': '.staff', '.مشرفون': '.admins',
+    '.رؤية': '.vv', '.رؤية2': '.vv2', '.ترجمة': '.translate',
+    '.لقطة': '.ss', '.معرف': '.jid', '.رابط': '.url',
+    '.حظر': '.ban', '.الغاء_الحظر': '.unban', '.ترقية': '.promote',
+    '.تنزيل': '.demote', '.كتم': '.mute', '.الغاء_الكتم': '.unmute',
+    '.طرد': '.kick', '.حذف': '.delete', '.تحذير': '.warn',
+    '.تحذيرات': '.warnings', '.رابط_ممنوع': '.antilink',
+    '.كلمة_ممنوعة': '.antibadword', '.مسح': '.clear',
+    '.منشن': '.tag', '.منشن_الكل': '.tagall',
+    '.منشن_غير_المشرفين': '.tagnotadmin', '.منشن_خفية': '.hidetag',
+    '.دردشة': '.chatbot', '.اعادة_رابط': '.resetlink',
+    '.ضد_المنشن': '.antitag', '.ترحيب': '.welcome', '.وداع': '.goodbye',
+    '.ضد_البوت': '.antibot', '.وصف_المجموعة': '.setgdesc',
+    '.اسم_المجموعة': '.setgname', '.صورة_المجموعة': '.setgpp',
+    '.حالة_المجموعة': '.groupstatus', '.الوضع': '.mode',
+    '.جلسة': '.clearsession', '.ضد_الحذف': '.antidelete',
+    '.تنظيف': '.cleartmp', '.تحديث': '.update', '.اعدادات': '.settings',
+    '.صورة_البروفايل': '.setpp', '.تفاعل': '.areact',
+    '.حالات': '.autostatus', '.حفظ_الحالة': '.savestatus',
+    '.كتابة': '.autotyping', '.قراءة': '.autoread',
+    '.مكالمات': '.anticall', '.حظر_الخاص': '.pmblocker',
+    '.منشن_ذكي': '.mention', '.تعيين_منشن': '.setmention',
+    '.طمس': '.blur', '.صورة_من_ملصق': '.simage',
+    '.ملصق': '.sticker', '.ازالة_الخلفية': '.removebg',
+    '.تحسين': '.remini', '.قص': '.crop', '.ملصق_تليجرام': '.tgsticker',
+    '.ميم': '.meme', '.اخذ': '.take', '.دمج': '.emojimix',
+    '.انستغرام_مشاهدات': '.igs', '.انستغرام': '.instagram',
+    '.فيسبوك': '.facebook', '.تويتر': '.twitter', '.سبوتيفاي': '.spotify',
+    '.تشغيل': '.play', '.اغنية': '.song', '.تيك_توك': '.tiktok',
+    '.فيديو': '.video', '.ذكاء': '.ai', '.صورة_ذكاء': '.imagine',
+    '.فلوكس': '.flux', '.سورا': '.sora', '.لعبة': '.tictactoe',
+    '.شنق': '.hangman', '.تخمين': '.guess', '.سؤال': '.trivia',
+    '.اجابة': '.answer', '.حقيقة': '.truth', '.تحدي': '.dare',
+    '.مدح': '.compliment', '.اهانة': '.insult', '.غزل': '.flirt',
+    '.شعر': '.shayari', '.تصبح_على_خير': '.goodnight',
+    '.وردة': '.roseday', '.شخصية': '.character', '.مهدور': '.wasted',
+    '.توافق': '.ship', '.ساذج': '.simp', '.غبي': '.stupid',
+    '.قلب': '.heart', '.دائرية': '.circle', '.اسم_بطاقة': '.namecard',
+    '.تغريدة': '.tweet', '.تعليق_يوتيوب': '.ytcomment',
+    '.انمي': '.animu', '.نظر': '.nom', '.صفع': '.poke',
+    '.بكاء': '.cry', '.قبلة': '.kiss', '.تربيت': '.pat',
+    '.عناق': '.hug', '.غمزة': '.wink', '.مستاء': '.facepalm',
+    '.بازلاء': '.pies', '.صين': '.china', '.اندونيسيا': '.indonesia',
+    '.يابان': '.japan', '.كوريا': '.korea', '.الهند': '.india',
+    '.ماليزيا': '.malaysia', '.تايلاند': '.thailand'
+};
+
 // Global settings
 global.packname = settings.packname;
 global.author = settings.author;
@@ -218,7 +271,7 @@ async function handleMessages(sock, messageUpdate, printLog) {
             }
         }
 
-        const userMessage = (
+        let userMessage = (
             message.message?.conversation?.trim() ||
             message.message?.extendedTextMessage?.text?.trim() ||
             message.message?.imageMessage?.caption?.trim() ||
@@ -233,6 +286,20 @@ async function handleMessages(sock, messageUpdate, printLog) {
             message.message?.imageMessage?.caption?.trim() ||
             message.message?.videoMessage?.caption?.trim() ||
             '';
+
+        if (userMessage.startsWith('.')) {
+            const firstSpace = userMessage.indexOf(' ');
+            const commandName = firstSpace === -1 ? userMessage : userMessage.slice(0, firstSpace);
+            const commandArgs = firstSpace === -1 ? '' : userMessage.slice(firstSpace);
+            if (!Object.prototype.hasOwnProperty.call(arabicCommandMap, commandName)) {
+                await sock.sendMessage(chatId, {
+                    text: '❌ أمر غير معروف أو غير مسموح باللغة الإنجليزية. أرسل .مساعدة لعرض الأوامر العربية.',
+                    ...channelInfo
+                }, { quoted: message });
+                return;
+            }
+            userMessage = arabicCommandMap[commandName] + commandArgs;
+        }
 
         // Only log command usage
         if (userMessage.startsWith('.')) {
@@ -253,7 +320,7 @@ async function handleMessages(sock, messageUpdate, printLog) {
             // Only respond occasionally to avoid spam
             if (Math.random() < 0.1) {
                 await sock.sendMessage(chatId, {
-                    text: '❌ You are banned from using the bot. Contact an admin to get unbanned.',
+                    text: '❌ تم حظرك من استخدام البوت. تواصل مع مشرف لإزالة الحظر.',
                     ...channelInfo
                 });
             }
@@ -261,7 +328,8 @@ async function handleMessages(sock, messageUpdate, printLog) {
         }
 
         // First check if it's a game move
-        if (/^[1-9]$/.test(userMessage) || userMessage.toLowerCase() === 'surrender') {
+        if (/^[1-9]$/.test(userMessage) || userMessage.toLowerCase() === 'استسلام') {
+            if (userMessage.toLowerCase() === 'استسلام') userMessage = 'surrender';
             await handleTicTacToeMove(sock, chatId, senderId, userMessage);
             return;
         }
@@ -343,7 +411,7 @@ async function handleMessages(sock, messageUpdate, printLog) {
             isBotAdmin = adminStatus.isBotAdmin;
 
             if (!isBotAdmin) {
-                await sock.sendMessage(chatId, { text: 'Please make the bot an admin to use admin commands.', ...channelInfo }, { quoted: message });
+                await sock.sendMessage(chatId, { text: 'يرجى جعل البوت مشرفًا لتشغيل أوامر المشرفين.', ...channelInfo }, { quoted: message });
                 return;
             }
 
@@ -357,7 +425,7 @@ async function handleMessages(sock, messageUpdate, printLog) {
             ) {
                 if (!isSenderAdmin && !message.key.fromMe) {
                     await sock.sendMessage(chatId, {
-                        text: 'Sorry, only group admins can use this command.',
+                        text: 'عذرًا، لا يستخدم هذا الأمر إلا مشرفو المجموعة.',
                         ...channelInfo
                     }, { quoted: message });
                     return;
@@ -368,7 +436,7 @@ async function handleMessages(sock, messageUpdate, printLog) {
         // Check owner status for owner commands
         if (isOwnerCommand) {
             if (!message.key.fromMe && !senderIsOwnerOrSudo) {
-                await sock.sendMessage(chatId, { text: '❌ This command is only available for the owner or sudo!' }, { quoted: message });
+                await sock.sendMessage(chatId, { text: '❌ هذا الأمر متاح للمالك أو المسؤولين فقط!' }, { quoted: message });
                 return;
             }
         }

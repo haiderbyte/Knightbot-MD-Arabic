@@ -74,7 +74,7 @@ setInterval(() => {
 let phoneNumber = "911234567890"
 let owner = JSON.parse(fs.readFileSync('./data/owner.json'))
 
-global.botname = "KNIGHT BOT"
+global.botname = "البوت العربي"
 global.themeemoji = "•"
 const pairingCode = !!phoneNumber || process.argv.includes("--pairing-code")
 const useMobile = process.argv.includes("--mobile")
@@ -164,7 +164,7 @@ async function startXeonBotInc() {
                 // Only try to send error message if we have a valid chatId
                 if (mek.key && mek.key.remoteJid) {
                     await XeonBotInc.sendMessage(mek.key.remoteJid, {
-                        text: '❌ An error occurred while processing your message.',
+                        text: '❌ حدث خطأ أثناء معالجة رسالتك.',
                         contextInfo: {
                             forwardingScore: 1,
                             isForwarded: true,
@@ -273,7 +273,7 @@ async function startXeonBotInc() {
             try {
                 const botNumber = XeonBotInc.user.id.split(':')[0] + '@s.whatsapp.net';
                 await XeonBotInc.sendMessage(botNumber, {
-                    text: `🤖 Bot Connected Successfully!\n\n⏰ Time: ${new Date().toLocaleString()}\n✅ Status: Online and Ready!\n\n✅Make sure to join below channel`,
+                    text: `🤖 تم تشغيل البوت بنجاح!\n\n⏰ الوقت: ${new Date().toLocaleString('ar-SA')}\n✅ الحالة: متصل وجاهز\n\n✅ يرجى الانضمام إلى القناة أدناه`,
                     contextInfo: {
                         forwardingScore: 1,
                         isForwarded: true,
@@ -295,8 +295,8 @@ async function startXeonBotInc() {
             console.log(chalk.magenta(`${global.themeemoji || '•'} GITHUB: mrunqiuehacker`))
             console.log(chalk.magenta(`${global.themeemoji || '•'} WA NUMBER: ${owner}`))
             console.log(chalk.magenta(`${global.themeemoji || '•'} CREDIT: MR UNIQUE HACKER`))
-            console.log(chalk.green(`${global.themeemoji || '•'} 🤖 Bot Connected Successfully! ✅`))
-            console.log(chalk.blue(`Bot Version: ${settings.version}`))
+            console.log(chalk.green(`${global.themeemoji || '•'} 🤖 تم تشغيل البوت بنجاح! ✅`))
+            console.log(chalk.blue(`إصدار البوت: ${settings.version}`))
         }
         
         if (connection === 'close') {
